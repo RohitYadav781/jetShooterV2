@@ -1,24 +1,38 @@
-/* Basic Styles */
-/* body, html {
+/* ==========================
+   Basic Styles
+========================== */
+html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Press Start 2P', cursive;
-  overflow: hidden;
   height: 100%;
+  width: 100%;
+  font-family: 'Press Start 2P', cursive;
   background: black;
-} */
-
-/* Canvas */
-#canvas {
-  width: 100vw;
-  height: 100vh;
-  display: block;
-  background: radial-gradient(#000, #001122);
+  overflow: hidden;
 }
 
-/* Floating Score Board */
+/* ==========================
+   Canvas
+========================== */
+#canvas {
+  display: block;
+  position: fixed; /* fill the screen */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(#000, #001122);
+  margin: 0;
+  padding: 0;
+  border: none;
+  z-index: 1; /* below score board */
+}
+
+/* ==========================
+   Floating Score Board
+========================== */
 .score_board {
-  position: absolute;
+  position: fixed; /* stay on top */
   top: 15px;
   left: 50%;
   transform: translateX(-50%);
@@ -32,11 +46,16 @@
   border-radius: 15px;
   box-shadow: 0 0 20px #00ffea;
   text-shadow: 0 0 5px #00ffea;
+  z-index: 20; /* above canvas */
 }
 
-/* Start & Game Over Screens */
+/* ==========================
+   Start & Game Over Screens
+========================== */
 #startScreen, #game_over {
-  position: absolute;
+  position: fixed; /* overlay entire screen */
+  top: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
   display: grid;
@@ -44,7 +63,7 @@
   background-color: rgba(0,0,0,0.85);
   text-align: center;
   color: white;
-  z-index: 10;
+  z-index: 30; /* above score board */
   animation: fadeIn 1s ease;
 }
 
@@ -60,7 +79,9 @@
   margin-bottom: 30px;
 }
 
-/* Buttons */
+/* ==========================
+   Buttons
+========================== */
 #start_btn, #play_again_btn {
   font-family: 'Press Start 2P', cursive;
   font-size: 1rem;
@@ -79,8 +100,19 @@
   box-shadow: 0 0 20px #ff416c, 0 0 40px #ff4b2b;
 }
 
-/* Fade-in animation */
+/* ==========================
+   Fade-in animation
+========================== */
 @keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.9);}
-  to { opacity: 1; transform: scale(1);}
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================
+   Mobile viewport fix
+========================== */
+@supports (-webkit-touch-callout: none) {
+  #canvas, #startScreen, #game_over {
+    height: 100dvh; /* dynamic viewport height on mobile */
+  }
 }
