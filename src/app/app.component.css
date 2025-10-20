@@ -41,7 +41,8 @@ html, body {
   color: #00ffea;
   font-size: 1rem;
   font-weight: bold;
-  background: rgba(0,0,0,0.5);
+  /* background: rgba(0,0,0,0.5); */
+  background-image: url(../assets/background.png);
   padding: 10px 20px;
   border-radius: 15px;
   box-shadow: 0 0 20px #00ffea;
